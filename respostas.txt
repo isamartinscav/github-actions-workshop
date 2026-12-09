@@ -1,0 +1,19 @@
+Workshop 2.6 - GitHub Actions e integração contínua (CI)
+Isabelle Martins Cavalcante
+
+Atividade 1 - Conhecendo o arquivo do workflow
+1. O nome do workflow é "CI - Cadastro de Tarefas".
+2. Ele é iniciado em push para a branch main e em pull_request para a branch main.
+3. O runner usa o sistema operacional Ubuntu (ubuntu-latest).
+4. Os testes automatizados são executados com o comando: pytest -v
+5. Ao final é gerado o arquivo pacote-tarefas.zip, publicado como artefato chamado pacote-tarefas.
+
+Atividade 2 - Novo teste automatizado
+Criei o teste test_adicionar_tarefa_com_outro_nome, que cadastra "Revisar GitHub Actions" e confere a lista de tarefas.
+O assert serve para verificar se o resultado obtido é igual ao esperado; se for diferente, o teste falha e aponta o erro.
+Depois do push, o GitHub Actions executa o workflow automaticamente: baixa o código, configura o Python 3.13, instala as dependências, roda o pytest e, passando, gera e publica o artefato.
+
+Atividade 3 - Falha simulada e correção
+Alterei temporariamente um valor esperado no teste para um texto incorreto, o que fez a etapa de testes falhar; depois restaurei o valor correto e os testes voltaram a passar.
+A etapa de geração do ZIP não é executada quando os testes falham porque as etapas do job rodam em sequência e o GitHub Actions interrompe o job na primeira etapa com erro, para não gerar pacote de um código que não passou nos testes.
+Depois da correção, o artefato fica na página da execução aprovada, na aba Actions do repositório, na seção Artifacts, com o nome pacote-tarefas (arquivo pacote-tarefas.zip).
